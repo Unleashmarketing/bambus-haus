@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bambus-Haus - Authentische Asiatische Küche in Worms</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #6b9b6e;
+            --dark-green: #4a7a4d;
+            --light-green: #8fb892;
+            --black: #1a1a1a;
+            --dark-bg: #2a2a2a;
+            --medium-bg: #3a3a3a;
+            --tan: #c4a57b;
+            --light-tan: #d4b896;
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            line-height: 1.6;
+            color: #fff;
+            background: var(--dark-bg);
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+        }
+
+        /* Header & Navigation */
+        header {
+            background: var(--medium-bg);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(107, 155, 110, 0.3);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+        }
+
+        .logo-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--black);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text .main {
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            color: var(--primary-green);
+            text-transform: lowercase;
+        }
+
+        .logo-text .sub {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            color: #999;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-green);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(26,26,26,0.7), rgba(42,42,42,0.8)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%232a2a2a" width="1200" height="800"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            font-weight: 300;
+            font-style: italic;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+            color: var(--primary-green);
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #ccc;
+            margin-bottom: 2rem;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 600px;
+            background: linear-gradient(135deg, rgba(107,155,110,0.1), rgba(0,0,0,0.3));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10rem;
+            opacity: 0.7;
+            overflow: hidden;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Two Column Section */
+        .two-column-section {
+            padding: 6rem 0;
+            background: var(--medium-bg);
+        }
+
+        .two-column-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .column h2 {
+            font-size: 2rem;
+            font-weight: 300;
+            font-style: italic;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 2rem;
+            color: var(--primary-green);
+        }
+
+        .column p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #e0e0e0;
+            margin-bottom: 2rem;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border: 2px solid var(--primary-green);
+            color: var(--primary-green);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-green);
+            color: var(--black);
+        }
+
+        /* Dark Content Section */
+        .dark-section {
+            padding: 6rem 0;
+            background: var(--black);
+        }
+
+        .dark-section-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .dark-section h2 {
+            font-size: 3rem;
+            font-weight: 300;
+            font-style: italic;
+            line-height: 1.3;
+            margin-bottom: 2rem;
+            color: var(--primary-green);
+        }
+
+        .dark-section p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #ccc;
+        }
+
+        .dark-section-image {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, rgba(107,155,110,0.15), rgba(0,0,0,0.5));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            opacity: 0.6;
+            overflow: hidden;
+        }
+
+        .dark-section-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Event Section */
+        .event-section {
+            padding: 5rem 0;
+            background: var(--dark-bg);
+            text-align: center;
+            border-top: 1px solid rgba(107, 155, 110, 0.3);
+        }
+
+        .event-section h2 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            font-style: italic;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 2rem;
+            color: var(--primary-green);
+        }
+
+        .event-section p {
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #e0e0e0;
+        }
+
+        /* Gallery */
+        .gallery {
+            padding: 6rem 0;
+            background: var(--medium-bg);
+        }
+
+        .gallery h2 {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 300;
+            font-style: italic;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 4rem;
+            color: var(--primary-green);
+        }
+
+        .gallery-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, rgba(107,155,110,0.2), rgba(0,0,0,0.5));
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+            overflow: hidden;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-item:hover {
+            opacity: 1;
+        }
+
+        /* Services Grid */
+        .services {
+            padding: 6rem 0;
+            background: var(--dark-bg);
+        }
+
+        .services-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--black);
+            padding: 2.5rem 2rem;
+            border: 1px solid rgba(107,155,110,0.2);
+            transition: border-color 0.3s;
+        }
+
+        .service-card:hover {
+            border-color: var(--primary-green);
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: var(--primary-green);
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #999;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-link {
+            display: inline-block;
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .service-link:hover {
+            color: var(--light-green);
+        }
+
+        /* Highlight Sections */
+        .highlight-sections {
+            padding: 6rem 0;
+            background: var(--dark-bg);
+        }
+
+        .highlight-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .highlight-card {
+            background: rgba(107, 155, 110, 0.2);
+            border: 1px solid rgba(107, 155, 110, 0.4);
+            padding: 3rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .highlight-card h3 {
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            color: var(--primary-green);
+        }
+
+        .highlight-card p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #e0e0e0;
+            margin-bottom: 2rem;
+        }
+
+        .btn-green {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--primary-green);
+            color: var(--black);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            border-radius: 4px;
+        }
+
+        .btn-green:hover {
+            background: var(--light-green);
+            transform: translateY(-2px);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 0;
+            background: var(--medium-bg);
+            border-top: 1px solid rgba(107,155,110,0.3);
+        }
+
+        .contact-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+        }
+
+        .contact-item h3 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            color: var(--primary-green);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .contact-item p,
+        .contact-item a {
+            font-size: 0.95rem;
+            color: #999;
+            line-height: 1.8;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            color: var(--primary-green);
+        }
+
+        .hours-list {
+            list-style: none;
+        }
+
+        .hours-list li {
+            margin-bottom: 0.5rem;
+            color: #999;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-bg);
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(107,155,110,0.2);
+        }
+
+        footer p {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content,
+            .two-column-content,
+            .dark-section-content,
+            .highlight-container {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav,
+            .hero-content,
+            .two-column-content,
+            .services-grid,
+            .gallery-grid,
+            .contact-grid,
+            .highlight-container {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L4 6v4c0 7 3 10 8 12 5-2 8-5 8-12V6l-8-4z"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <span class="main">bambus-haus</span>
+                    <span class="sub">ASIATISCHE KÜCHE</span>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Startseite</a></li>
+                <li><a href="#menu">Menü</a></li>
+                <li><a href="#gallery">Galerie</a></li>
+                <li><a href="#contact">Kontakt</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Authentische Asiatische Küche</h1>
+                <p>Genießen Sie die besten traditionellen Gerichte aus der asiatischen Küche im Bambus-Haus. Wir begleiten Sie auf einer kulinarischen Entdeckungsreise durch die asiatische Welt.</p>
+            </div>
+            <div class="hero-image">
+                <img src="hero-image.jpg" alt="Asiatisches Gericht">
+            </div>
+        </div>
+    </section>
+
+    <!-- Two Column Section -->
+    <section class="two-column-section" id="menu">
+        <div class="two-column-content">
+            <div class="column">
+                <h2>Asiatische Küche</h2>
+                <p>Wir kombinieren traditionelle asiatische Kochtechnik mit frischen regionalen Produkten. Bei uns genießen Sie die originale asiatische Gerichte in einer gemütlichen asiatischen Atmosphäre.</p>
+                <a href="speisekarte.pdf" target="_blank" class="btn-outline">Zur Speisekarte</a>
+            </div>
+            <div class="column">
+                <h2>Wochenkarte</h2>
+                <p>Jeden Tag neue frische Spezialitäten! Wechselnde Gerichte mit saisonalen Zutaten zu besonderen Preisen. Lassen Sie sich von unseren aktuellen Angeboten überraschen.</p>
+                <a href="wochenkarte.pdf" target="_blank" class="btn-outline">Aktuelle Wochenkarte</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlight Sections -->
+    <section class="highlight-sections">
+        <div class="highlight-container">
+            <div class="highlight-card">
+                <h3>Party-Service</h3>
+                <p>Planen Sie eine Feier? Unser Party-Service bietet authentische asiatische Küche für Ihre Veranstaltung. Bestellen Sie vor und holen Sie ab!</p>
+                <a href="tel:+4962419734559" class="btn-green">Jetzt anrufen</a>
+            </div>
+            <div class="highlight-card">
+                <h3>Geschenkgutscheine</h3>
+                <p>Verschenken Sie kulinarische Erlebnisse! Unsere Geschenkgutscheine sind das perfekte Geschenk für jeden Anlass.</p>
+                <a href="#contact" class="btn-green">Gutscheine bestellen</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery" id="gallery">
+        <h2>Galerie</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="gallery-1.jpg" alt="Galerie Bild 1">
+            </div>
+            <div class="gallery-item">
+                <img src="gallery-2.jpg" alt="Galerie Bild 2">
+            </div>
+            <div class="gallery-item">
+                <img src="gallery-3.jpg" alt="Galerie Bild 3">
+            </div>
+            <div class="gallery-item">
+                <img src="gallery-4.jpg" alt="Galerie Bild 4">
+            </div>
+            <div class="gallery-item">
+                <img src="gallery-5.jpg" alt="Galerie Bild 5">
+            </div>
+            <div class="gallery-item">
+                <img src="gallery-6.jpg" alt="Galerie Bild 6">
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Section -->
+    <section class="event-section">
+        <h2>Vorbestellen zum Abholen</h2>
+        <p>Rufen Sie uns an und bestellen Sie Ihre Lieblingsgerichte vor. Wir bereiten alles frisch für Sie zu - einfach abholen und genießen! Auch für größere Bestellungen und Events sind wir Ihr Ansprechpartner.</p>
+        <a href="tel:+4962419734559" class="btn-outline">Jetzt anrufen: +49 6241 9734559</a>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-grid">
+            <div class="contact-item">
+                <h3>Adresse</h3>
+                <p>
+                    Alzeyer Str. 43<br>
+                    67549 Worms
+                </p>
+            </div>
+            <div class="contact-item">
+                <h3>Telefon</h3>
+                <p>
+                    <a href="tel:+4962419734559">+49 6241 9734559</a>
+                </p>
+            </div>
+            <div class="contact-item">
+                <h3>E-Mail</h3>
+                <p>
+                    <a href="/cdn-cgi/l/email-protection#c2a0a3afa0b7b1aaa3b7b1ecb5adb0afb182a5afa3abaeeca1adaf"><span class="__cf_email__" data-cfemail="254744484750564d4450560b524a574856654248444c490b464a48">[email&#160;protected]</span></a>
+                </p>
+            </div>
+            <div class="contact-item">
+                <h3>Öffnungszeiten</h3>
+                <ul class="hours-list">
+                    <li>Mo - Fr: 11:00 - 15:00</li>
+                    <li>17:00 - 21:30</li>
+                    <li>Sa: Ruhetag</li>
+                    <li>So: 11:00 - 21:30</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <foot
